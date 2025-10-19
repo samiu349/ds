@@ -1,0 +1,75 @@
+<odoo>
+    <data>
+
+        <!-- ✅ Inherit built-in Sale Order report -->
+        <template id="report_saleorder_document_inherit" inherit_id="sale.report_saleorder_document">
+
+            <!-- 🟩 Add new fields in the info row -->
+            <xpath expr="//div[@id='informations']" position="inside">
+                <div class="col" t-if="doc.subject">
+                    <strong>Subject</strong>
+                    <div t-field="doc.subject"/>
+                </div>
+                <div class="col" t-if="doc.project_id">
+                    <strong>Project</strong>
+                    <div t-field="doc.project_id.name"/>
+                </div>
+                <div class="col" t-if="doc.contact_person_id">
+                    <strong>Contact Person</strong>
+                    <div t-field="doc.contact_person_id.name"/>
+                </div>
+                <div class="col" t-if="doc.employee_id">
+                    <strong>Sales Employee</strong>
+                    <div t-field="doc.employee_id.name"/>
+                </div>
+            </xpath>
+
+            <!-- 🟩 Add Introduction section just after information row -->
+            <xpath expr="//div[@id='informations']" position="after">
+                <div class="mt32 mb16">
+                    <h4>
+                        <b>Introduction</b>
+                    </h4>
+                    <p>
+                        Thank you for the opportunity to quote for your project.
+                        We are pleased to offer our quotation for the HVAC Duct Fabrication &amp; Supply
+                        as per the details below.
+                        We aim to provide quality products and reliable service to meet your project’s needs.
+                    </p>
+                </div>
+            </xpath>
+
+            <!-- 🟩 Add Terms & Conditions after main order lines table -->
+            <xpath expr="//table[contains(@class,'o_main_table')]" position="after">
+                <div class="mt32">
+                    <h4>
+                        <b>Terms &amp; Conditions</b>
+                    </h4>
+                    <ol>
+                        <li>All prices are quoted in PKR and are exclusive of VAT.</li>
+                        <li>Payment terms: 50% advance, remaining on delivery.</li>
+                        <li>Quotation valid for 30 days from the issue date.</li>
+                        <li>Delivery within 2–3 weeks after order confirmation.</li>
+                        <li>Warranty covers manufacturing defects only.</li>
+                        <li>Transport and installation not included unless stated otherwise.</li>
+                    </ol>
+                </div>
+            </xpath>
+
+            <!-- 🟩 Add Footer at the very end of the page -->
+            <xpath expr="//div[@class='page']" position="inside">
+                <div class="text-center mt32" style="font-size:10px;">
+                    <p>
+                        <b>ECO HVAC Solutions</b>
+                        <br/>
+                        123 Main Street, Lahore, Pakistan
+                        <br/>
+                        Phone: +92 300 1234567 | Email: info@ecohvac.pk
+                    </p>
+                </div>
+            </xpath>
+
+        </template>
+
+    </data>
+</odoo>
